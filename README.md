@@ -4,8 +4,8 @@ An end-to-end R reporting pipeline that turns pitch level data into a post-game 
 
 ## Report contents
 
-- Pitch usage, plus strike %, first-pitch strike %, whiff % and chase %, overall and with runners on
-- Velocity by pitch type, and every fastball in order thrown with a trend line, to check fatigue
+- Pitch usage, strike %, first-pitch strike %, whiff %, and chase %, overall and with runners on
+- Velocity evaluated by pitch type and over time
 - Performance by pitch type split by batter handedness
 - Strike-zone heat maps for each pitch type
 - Pitch mix in every count type
