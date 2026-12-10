@@ -1,0 +1,16 @@
+# Normalize line endings
+* text=auto
+
+# Source and data
+*.R       text
+*.Rmd     text
+*.md      text
+*.csv     text
+*.yml     text
+*.Rproj   text
+
+# Rendered output and images
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.webp    binary

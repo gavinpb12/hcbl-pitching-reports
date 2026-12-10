@@ -1,0 +1,16 @@
+# R / RStudio
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# R Markdown build leftovers
+*_files/
+*_cache/
+*.tex
+*.log
+*.aux
+
+# OS
+.DS_Store
+Thumbs.db

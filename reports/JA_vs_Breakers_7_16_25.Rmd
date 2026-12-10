@@ -1,0 +1,91 @@
+---
+title: "South Shore Clippers Pitching Report"
+subtitle: "`r params$pitcher` vs. `r params$opponent`"
+author: "Published by Gavin Butler"
+date: "Outing on `r params$outing_date`"
+params:
+  data_file: "../data/07_16_25vsBreakers.csv"
+  pitcher: "JA"
+  opponent: "Southampton Breakers"
+  outing_date: "07/16/2025"
+output:
+  pdf_document:
+    fig_caption: yes
+    keep_tex: no
+geometry: margin=1in
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, warning = FALSE, message = FALSE,
+                      fig.align = 'center', fig.pos = 'H')
+
+source("../R/report_functions.R")
+
+data <- load_pitch_data(params$data_file)
+pitcher_data <- filter_pitcher(data, params$pitcher)
+```
+
+## General Summary and Notes
+In this outing JA threw 4 innings and took the loss while allowing 6 hits, 3 runs (2 earned), walking 1 and striking out 4. He threw 69 pitches. JA's last outing with recorded data came on 7/9 against Sag Harbor.
+
+## Summary Statistics
+```{r pitch-usage}
+table_pitch_usage(pitcher_data)
+```
+Yet again, JA used his slider as the primary pitch in this outing. He did use his change up over 10% more compared to his last outing, and did not use any pitches over 50% of the time.
+
+```{r performance-metrics}
+table_pitcher_stats(pitcher_data)
+```
+JA's strike percentage numbers in all situations were elite, and the best they have been all season. Despite this his whiff numbers did not suffer with an swing and miss percentage of 31.4% being slightly higher than the MLB average. JA's chase numbers were also his highest all season at nearly 27%. Despite all of this, JA had his most difficult outing of the season, with nearly 70% of his pitches being thrown with runners on base.
+
+## Velocity for all Pitches
+```{r velocity}
+table_velocity(pitcher_data)
+```
+JA's fastball again displayed the same velocity it had all season long, but his change up and slider played harder in this outing with a slight velocity increase from his last outing.
+
+## Fastball Velocity Over Time
+```{r fastball-velocity, fig.height=4, fig.width=6.5}
+plot_fastball_velocity(pitcher_data)
+```
+A big change in this outing compared to previous ones is JA's inability to hold his fastball velocity as he went deeper into the game. In his first 2 starts, JA had been excellent at holding his velocity and always showing he had more in the tank to finish off the game. In this appearance, however, he was lacking that and that possibly contributed to the outcome he had in this outing.
+
+## RH and LH Splits
+```{r handedness-splits}
+table_handedness_splits(pitcher_data)
+```
+While last outing JA threw very little change ups against LHB, this time it was his primary pitch against LHB and he dominated them. JA got LHB to whiff at every fastball they offered at and got them to whiff 2/3 of the time they offered at the change up. JA's slider was not very effective against LHB as he only threw it for a strike 50% of the time and did not get any whiffs or chase and the only hit allowed to a LHB was on the slider.
+
+Against RHB, he followed the pitch distribution he has used all season by using the slider primarily. His change up was yet again his best pitch to RHB, generating absurd swing and miss percentage and chase percentage numbers while not allowing a hit.
+
+## Strike Zone Location
+```{r zone-heatmaps, fig.height=3.5, fig.width=7}
+plot_zone_heatmaps(pitcher_data)
+```
+A potential explanation for JA's performance in this outing despite impressive metrics is his slider location. In his other outings JA was able to snap the slider to lower glove side regions of the zone almost every time. In this outing he seemed to be missing up and over the middle of the plate more often which allowed hitters to get better swings on his slider.
+
+## Pitch Usage Across Different Counts
+```{r count-pies, fig.height=5, fig.width=6.5, out.width='100%'}
+plot_count_pies(pitcher_data, legend_counts = "0-0")
+```
+JA’s pitchability has been a strength of his so far and these pie charts yet again display his ability to
+keep hitters guessing. The only time hitters could be sure they were getting a fastball was in a 2-0 count.
+
+## Opponent Success
+```{r hits-log}
+table_hits_log(pitcher_data)
+```
+Another reason for JA's less dominant performance in this outing was the ability for hitters to get extra base hits when they connected. In previous outings, JA was getting weak contact and the only hits he allowed were singles. Yet again, most of the hits allowed came when JA was behind in the count and 4/6 of the hits came in regions of the strike zone above the belt.
+
+## Key Takeaways
+- JA's increase in his changeup usage was devastating for hitters. The changeup was his best pitch against both RH and LH batters, generating high chase rates without allowing a single hit.
+
+- JA generated elite strike, whiff, and chase percentages, yet had his toughest outing. This comes down to slider location. Instead of burying the pitch on the lower glove side as he did in previous successful outings, he missed up over the middle of the plate. Four of his six hits allowed were off the slider, and most damage came on elevated pitches.
+
+- Unlike his first two starts, JA failed to hold his fastball velocity as the game progressed. This velocity drop is likely correlated with the high traffic on the basepaths in this outing. He was forced to throw nearly 70% of his pitches from the stretch with runners on base.
+
+- JA fell behind in the count often despite throwing a high amount of first pitch strikes. This shows that his secondary pitches were off the mark today, forcing him to throw more pitches over the plate later in counts, leading to the hard contact seen against him.
+
+## Next Steps
+JA's work this week should focus on refining his stretch mechanics and improving his slider command. Bullpen sessions this week should emphasize snapping the slider low to the glove side. Given how dominant the changeup was this outing, JA should continue to throw it early and late in counts. Since most of the damage against JA came when he was behind in the count, his goal next outing should be to spot up his secondary pitches in even counts to avoid falling into counts that favor hitters.
